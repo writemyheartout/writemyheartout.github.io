@@ -1,16 +1,36 @@
-// Shows the About section or a single month based on the URL hash (#about, #2026-12).
+// Views on the home page, picked by the URL hash:
+//   #about            intro
+//   #2026-12          a month, all sections
+//   #2026-12/movies   a month, one section
+//   #movies           one section, all time
 (function () {
   var views = document.querySelectorAll('.view');
   if (!views.length) return; // individual post pages
 
   function show() {
-    var id = location.hash.slice(1) || 'about';
-    var target = document.getElementById(id);
-    if (!target || !target.classList.contains('view')) target = document.getElementById('about');
+    var hash = decodeURIComponent(location.hash.slice(1)) || 'about';
+    var parts = hash.split('/');
+    var target = document.getElementById(parts[0]);
+    if (!target || !target.classList.contains('view')) { target = document.getElementById('about'); parts = ['about']; }
+    var filter = target.classList.contains('month') ? (parts[1] || '') : '';
+
     views.forEach(function (v) { v.hidden = v !== target; });
-    document.querySelectorAll('.month-link').forEach(function (a) {
-      a.classList.toggle('active', a.dataset.month === target.id);
+
+    target.querySelectorAll('.group').forEach(function (g) {
+      g.hidden = filter && g.dataset.section !== filter;
     });
+    target.querySelectorAll('.chip').forEach(function (c) {
+      c.classList.toggle('active', c.dataset.filter === filter);
+    });
+
+    var current = filter ? target.id + '/' + filter : target.id;
+    document.querySelectorAll('.nav-link').forEach(function (a) {
+      a.classList.toggle('active', a.dataset.view === current);
+    });
+    document.querySelectorAll('.month-item').forEach(function (li) {
+      li.classList.toggle('open', li.dataset.month === target.id);
+    });
+
     document.body.classList.remove('nav-open');
     window.scrollTo(0, 0);
   }

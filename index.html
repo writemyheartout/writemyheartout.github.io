@@ -23,25 +23,48 @@ layout: default
   <h2>Latest</h2>
   <ul class="latest">
     {% for post in site.posts limit:5 %}
-      <li><span class="muted">{{ post.date | date: "%d %b %Y" }}</span> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {% assign sec = site.sections | where: "id", post.section | first %}
+      <li><span class="muted">{{ post.date | date: "%d %b %Y" }}</span> {{ sec.icon }} <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
     {% endfor %}
   </ul>
   {% endif %}
 </section>
 
+{% comment %} ---------- One view per month, grouped by section ---------- {% endcomment %}
 {% assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
 {% for month in months %}
   {% assign first = month.items | first %}
   <section id="{{ month.name }}" class="view month" hidden>
     <h1 class="month-title">{{ first.date | date: "%B %Y" }}</h1>
-    {% assign entries = month.items | sort: "date" %}
-    {% for post in entries %}
-      <article class="post">
-        <p class="post-date">{{ post.date | date: "%A, %d %B" }}</p>
-        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-        {% if post.tags.size > 0 %}<p class="tags">{% for t in post.tags %}<span>#{{ t }}</span>{% endfor %}</p>{% endif %}
-        <div class="post-body">{{ post.content }}</div>
-      </article>
+    <div class="chips">
+      <a class="chip" data-filter="" href="#{{ month.name }}">All <span class="count">{{ month.items | size }}</span></a>
+      {% for s in site.sections %}
+        {% assign n = month.items | where: "section", s.id | size %}
+        {% if n > 0 %}<a class="chip" data-filter="{{ s.id }}" href="#{{ month.name }}/{{ s.id }}">{{ s.icon }} {{ s.name }} <span class="count">{{ n }}</span></a>{% endif %}
+      {% endfor %}
+    </div>
+    {% for s in site.sections %}
+      {% assign entries = month.items | where: "section", s.id | sort: "date" %}
+      {% if entries.size > 0 %}
+        <div class="group" data-section="{{ s.id }}">
+          <h2 class="group-title">{{ s.icon }} {{ s.name }}</h2>
+          {% for post in entries %}{% include entry.html post=post %}{% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </section>
+{% endfor %}
+
+{% comment %} ---------- One view per section, across all time ---------- {% endcomment %}
+{% for s in site.sections %}
+  {% assign all = site.posts | where: "section", s.id %}
+  <section id="{{ s.id }}" class="view section" hidden>
+    <h1 class="month-title">{{ s.icon }} {{ s.name }}</h1>
+    {% if all.size == 0 %}<p class="muted">Nothing here yet.</p>{% endif %}
+    {% assign by_month = all | group_by_exp: "p", "p.date | date: '%B %Y'" %}
+    {% for m in by_month %}
+      <h2 class="group-title">{{ m.name }}</h2>
+      {% for post in m.items %}{% include entry.html post=post %}{% endfor %}
     {% endfor %}
   </section>
 {% endfor %}
