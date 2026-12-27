@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<section id="about" class="view about">
+  <h1>Hi, I'm {{ site.author }}.</h1>
+  <p class="lead">{{ site.description }}</p>
+
+  <h2>What I do</h2>
+  <p>A line or two about your work or studies — edit this in <code>index.html</code>.</p>
+
+  <h2>Things I'm into</h2>
+  <ul class="things">
+    <li>🎬 Watching — films, shows, whatever catches me</li>
+    <li>🧭 Going places — trips, walks, new cafés</li>
+    <li>📖 Reading</li>
+    <li>✍️ Writing this, mostly every day</li>
+  </ul>
+
+  {% if site.posts.size > 0 %}
+  <h2>Latest</h2>
+  <ul class="latest">
+    {% for post in site.posts limit:5 %}
+      <li><span class="muted">{{ post.date | date: "%d %b %Y" }}</span> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+{% assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+{% for month in months %}
+  {% assign first = month.items | first %}
+  <section id="{{ month.name }}" class="view month" hidden>
+    <h1 class="month-title">{{ first.date | date: "%B %Y" }}</h1>
+    {% assign entries = month.items | sort: "date" %}
+    {% for post in entries %}
+      <article class="post">
+        <p class="post-date">{{ post.date | date: "%A, %d %B" }}</p>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        {% if post.tags.size > 0 %}<p class="tags">{% for t in post.tags %}<span>#{{ t }}</span>{% endfor %}</p>{% endif %}
+        <div class="post-body">{{ post.content }}</div>
+      </article>
+    {% endfor %}
+  </section>
+{% endfor %}

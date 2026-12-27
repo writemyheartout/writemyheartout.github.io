@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip | truncate: 160 }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <button class="menu-toggle" aria-label="Open archive" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <div class="layout">
+    {% include sidebar.html %}
+    <main class="content">
+      {{ content }}
+      <footer class="site-footer">© {{ site.time | date: "%Y" }} {{ site.author }}</footer>
+    </main>
+  </div>
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

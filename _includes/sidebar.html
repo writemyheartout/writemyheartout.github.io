@@ -1,0 +1,27 @@
+<aside class="sidebar">
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <p class="brand-tag">{{ site.tagline }}</p>
+
+  <nav class="archive" aria-label="Archive">
+    <a class="nav-home" href="{{ '/' | relative_url }}#about">About</a>
+    {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+    {% for year in years %}
+      <details class="year" {% if forloop.first %}open{% endif %}>
+        <summary>{{ year.name }} <span class="count">{{ year.items | size }}</span></summary>
+        {% assign months = year.items | group_by_exp: "p", "p.date | date: '%m'" %}
+        <ul>
+          {% for month in months %}
+            {% assign first = month.items | first %}
+            <li>
+              <a class="month-link" data-month="{{ year.name }}-{{ month.name }}"
+                 href="{{ '/' | relative_url }}#{{ year.name }}-{{ month.name }}">
+                {{ first.date | date: "%B" }} <span class="count">{{ month.items | size }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endfor %}
+    {% if site.posts.size == 0 %}<p class="muted">No entries yet.</p>{% endif %}
+  </nav>
+</aside>
