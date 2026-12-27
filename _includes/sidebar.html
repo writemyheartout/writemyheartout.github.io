@@ -8,6 +8,7 @@
     <p class="nav-heading">Sections</p>
     <ul class="sections">
       {% for s in site.sections %}
+        {% if s.sidebar == false %}{% continue %}{% endif %}
         {% assign n = site.posts | where: "section", s.id | size %}
         <li><a class="nav-link" data-view="{{ s.id }}" href="{{ '/' | relative_url }}#{{ s.id }}">{{ s.icon }} {{ s.name }} <span class="count">{{ n }}</span></a></li>
       {% endfor %}
