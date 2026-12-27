@@ -4,6 +4,18 @@
 //   #2026-12/movies   a month, one section
 //   #movies           one section, all time
 (function () {
+  // Clicking the little arrow next to a section opens/closes its list of entries
+  // (clicking the section name itself goes to the section page).
+  document.querySelectorAll('.section-item .caret').forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      e.preventDefault();
+      var d = c.closest('details'); d.open = !d.open;
+    });
+  });
+  document.querySelectorAll('.section-item > summary > .nav-link').forEach(function (a) {
+    a.addEventListener('click', function () { a.closest('details').open = true; });
+  });
+
   var views = document.querySelectorAll('.view');
   if (!views.length) return; // individual post pages
 

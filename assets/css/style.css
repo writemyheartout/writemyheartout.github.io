@@ -31,6 +31,18 @@ a:hover { text-decoration: underline; }
 .nav-link:hover { background: var(--line); text-decoration: none; }
 .nav-link.active { background: var(--accent); color: #fff; }
 .nav-link.active .count { color: inherit; }
+.section-item > summary { display: flex; align-items: center; list-style: none; }
+.section-item > summary::-webkit-details-marker { display: none; }
+.section-item > summary .nav-link { flex: 1; }
+.caret { width: 1rem; flex-shrink: 0; cursor: pointer; color: var(--muted); font-size: 11px; text-align: center; }
+.caret::before { content: "▸"; }
+.section-item[open] .caret::before { content: "▾"; }
+.entry-list { list-style: none; margin: .1rem 0 .5rem; padding: 0 0 0 1.6rem; border-left: 1px solid var(--line); margin-left: .5rem; }
+.entry-link { display: block; padding: .15rem .5rem; border-radius: 6px; font-size: 14px; color: var(--fg);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entry-link:hover { background: var(--line); text-decoration: none; }
+.entry-link.active { background: var(--accent); color: #fff; }
+.entry-empty { margin: .1rem 0 .5rem 2.1rem; font-size: 13px; color: var(--muted); }
 .month-sections { display: none; padding-left: .9rem !important; font-size: 14px; }
 .month-item.open .month-sections { display: block; }
 .count { color: inherit; }

@@ -10,7 +10,25 @@
       {% for s in site.sections %}
         {% if s.sidebar == false %}{% continue %}{% endif %}
         {% assign n = site.posts | where: "section", s.id | size %}
-        <li><a class="nav-link" data-view="{{ s.id }}" href="{{ '/' | relative_url }}#{{ s.id }}">{{ s.icon }} {{ s.name }} <span class="count">{{ n }}</span></a></li>
+        {% assign entries = site.posts | where: "section", s.id %}
+        {% assign here = entries | where: "url", page.url | size %}
+        <li>
+          <details class="section-item" data-section="{{ s.id }}" {% if here > 0 %}open{% endif %}>
+            <summary>
+              <span class="caret" aria-hidden="true"></span>
+              <a class="nav-link" data-view="{{ s.id }}" href="{{ '/' | relative_url }}#{{ s.id }}">{{ s.icon }} {{ s.name }} <span class="count">{{ n }}</span></a>
+            </summary>
+            {% if n > 0 %}
+            <ul class="entry-list">
+              {% for e in entries %}
+                <li><a class="entry-link{% if e.url == page.url %} active{% endif %}" href="{{ e.url | relative_url }}" title="{{ e.title | escape }}">{{ e.title }}</a></li>
+              {% endfor %}
+            </ul>
+            {% else %}
+            <p class="entry-empty">Nothing yet</p>
+            {% endif %}
+          </details>
+        </li>
       {% endfor %}
     </ul>
 
