@@ -11,3 +11,39 @@ permalink: /:year/:month/:day/:title/
 markdown: kramdown
 timezone: Asia/Kolkata
 exclude: [README.md]
+
+# Sections. A post's section comes from its folder:
+#   _posts/2026/12/movies/2026-12-27-some-film.md  ->  Movies
+# To add a section: add it here and add a matching "defaults" block below.
+# sidebar: false hides it from the sidebar "Sections" list (it still shows under each month).
+# dates: "day" shows the full date on each entry, "month" shows only month + year.
+sections:
+  - id: movies
+    name: Movies
+    icon: "🎬"
+    dates: month
+  - id: books
+    name: Books
+    icon: "📖"
+    dates: month
+  - id: travel
+    name: Travel
+    icon: "🧭"
+    dates: day
+  - id: jargon
+    name: Jargon
+    icon: "💭"
+    dates: day
+    sidebar: false
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, section: jargon }   # anything not in a section folder
+  - scope: { path: "_posts/*/*/movies", type: posts }
+    values: { section: movies }
+  - scope: { path: "_posts/*/*/books", type: posts }
+    values: { section: books }
+  - scope: { path: "_posts/*/*/travel", type: posts }
+    values: { section: travel }
+  - scope: { path: "_posts/*/*/jargon", type: posts }
+    values: { section: jargon }

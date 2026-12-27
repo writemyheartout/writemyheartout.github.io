@@ -1,0 +1,15 @@
+{
+  // In any .md file, type "post" and press Tab to insert the header.
+  "Blog post": {
+    "scope": "markdown",
+    "prefix": "post",
+    "body": [
+      "---",
+      "title: \"$1\"",
+      "tags: [$2]",
+      "---",
+      "$0"
+    ],
+    "description": "New blog post front matter"
+  }
+}

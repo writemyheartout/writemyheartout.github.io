@@ -1,10 +1,12 @@
 ---
 layout: default
 ---
-<article class="post">
-  <p class="post-date">{{ page.date | date: "%A, %d %B %Y" }}</p>
+{% assign sec = site.sections | where: "id", page.section | first %}
+{% capture mid %}{{ page.date | date: '%Y-%m' }}{% endcapture %}
+<article class="post single">
+  <p class="post-date">{% if sec.dates == "month" %}{{ page.date | date: "%B %Y" }}{% else %}{{ page.date | date: "%A, %d %B %Y" }}{% endif %}{% if sec %} · <a href="{{ '/' | relative_url }}#{{ sec.id }}">{{ sec.icon }} {{ sec.name }}</a>{% endif %}</p>
   <h1>{{ page.title }}</h1>
   {% if page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</p>{% endif %}
   <div class="post-body">{{ content }}</div>
-  <p><a href="{{ '/' | relative_url }}#{{ page.date | date: '%Y-%m' }}">← All of {{ page.date | date: "%B %Y" }}</a></p>
+  <p><a href="{{ '/' | relative_url }}#{{ mid }}">← All of {{ page.date | date: "%B %Y" }}</a></p>
 </article>

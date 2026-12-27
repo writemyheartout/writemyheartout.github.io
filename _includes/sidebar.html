@@ -3,7 +3,18 @@
   <p class="brand-tag">{{ site.tagline }}</p>
 
   <nav class="archive" aria-label="Archive">
-    <a class="nav-home" href="{{ '/' | relative_url }}#about">About</a>
+    <a class="nav-link" data-view="about" href="{{ '/' | relative_url }}#about">About</a>
+
+    <p class="nav-heading">Sections</p>
+    <ul class="sections">
+      {% for s in site.sections %}
+        {% if s.sidebar == false %}{% continue %}{% endif %}
+        {% assign n = site.posts | where: "section", s.id | size %}
+        <li><a class="nav-link" data-view="{{ s.id }}" href="{{ '/' | relative_url }}#{{ s.id }}">{{ s.icon }} {{ s.name }} <span class="count">{{ n }}</span></a></li>
+      {% endfor %}
+    </ul>
+
+    <p class="nav-heading">Archive</p>
     {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
     {% for year in years %}
       <details class="year" {% if forloop.first %}open{% endif %}>
@@ -12,11 +23,19 @@
         <ul>
           {% for month in months %}
             {% assign first = month.items | first %}
-            <li>
-              <a class="month-link" data-month="{{ year.name }}-{{ month.name }}"
-                 href="{{ '/' | relative_url }}#{{ year.name }}-{{ month.name }}">
+            {% capture mid %}{{ year.name }}-{{ month.name }}{% endcapture %}
+            <li class="month-item" data-month="{{ mid }}">
+              <a class="nav-link" data-view="{{ mid }}" href="{{ '/' | relative_url }}#{{ mid }}">
                 {{ first.date | date: "%B" }} <span class="count">{{ month.items | size }}</span>
               </a>
+              <ul class="month-sections">
+                {% for s in site.sections %}
+                  {% assign n = month.items | where: "section", s.id | size %}
+                  {% if n > 0 %}
+                    <li><a class="nav-link" data-view="{{ mid }}/{{ s.id }}" href="{{ '/' | relative_url }}#{{ mid }}/{{ s.id }}">{{ s.icon }} {{ s.name }} <span class="count">{{ n }}</span></a></li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
             </li>
           {% endfor %}
         </ul>
